@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "voice-agent"
+version = "1.0.0"
+description = "Voice-enabled sales and qualification assistant"
+requires-python = ">=3.12"
+
+dependencies = [
+    # LiveKit & Voice
+    "livekit-agents>=1.0",
+    "livekit-plugins-deepgram",
+    "livekit-plugins-inworld",
+    "livekit-plugins-langchain",
+
+    # Local STT, VAD & TTS
+    "SpeechRecognition>=3.12.0",
+    "PyAudio>=0.2.14; python_version < '3.13'",
+    "sounddevice",
+    "silero-vad",
+    "pyttsx3",
+
+    # LangChain & LLM
+    "langchain",
+    "langchain-openai",
+
+    # Vector DB & Embeddings
+    "qdrant-client",
+    "sentence-transformers",
+
+    # Document Processing
+    "docling",
+
+    # Utilities
+    "python-dotenv",
+    "pydantic-settings",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_agent", "voice_agent"]
